@@ -1,0 +1,21 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import morgan from 'morgan';
+import { env } from './config/env.js';
+import routes from './routes/index.js';
+import { apiLimiter } from './middleware/rateLimit.js';
+import { errorHandler, notFoundHandler } from './middleware/error.js';
+
+const app = express();
+app.set('trust proxy', env.trustProxy);
+app.use(helmet());
+app.use(cors({ origin: env.corsOrigins, credentials: true, allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Client-Type'], exposedHeaders: ['Content-Disposition'] }));
+if (!env.isTest) app.use(morgan(env.isProd ? 'combined' : 'dev'));
+app.use(express.json({ limit: '200kb' }));
+app.use(cookieParser());
+app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, apiLimiter, routes);
+app.use(notFoundHandler);
+app.use(errorHandler);
+export default app;

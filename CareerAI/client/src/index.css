@@ -1,0 +1,37 @@
+@layer theme, base, mui, components, utilities;
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --color-brand: #6d4aff;
+  --color-brand-2: #2f6bff;
+}
+:root {
+  --bg: #f5f6fc; --surface: #ffffff; --line: #e4e6f2; --ink: #171a2f; --muted: #5a6080; --soft: #efecff; --accent-ink: #5532e0; --chart: #6d4aff;
+}
+.dark {
+  --bg: #0d0f1c; --surface: #161929; --line: #292d45; --ink: #eceefb; --muted: #a3a9c6; --soft: #251f4a; --accent-ink: #b9aaff; --chart: #8b73ff;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--chart); outline-offset: 2px; }
+  a:not([class]) { color: var(--accent-ink); text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+  .glass { background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(14px); }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent-ink); }
+  .soft { background: var(--soft); color: var(--accent-ink); }
+  .line { border-color: var(--line); }
+  .brand-gradient { background-image: linear-gradient(120deg, #6d4aff, #2f6bff); }
+  .tag { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--accent-ink); }
+  .tag-plain { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .prose-chat > * + * { margin-top: 0.6em; }
+  .prose-chat ul { list-style: disc; padding-left: 1.3em; } .prose-chat ol { list-style: decimal; padding-left: 1.3em; }
+  .prose-chat :is(h1, h2, h3) { font-weight: 700; } .prose-chat pre { overflow-x: auto; padding: 10px; border-radius: 10px; background: var(--bg); }
+}

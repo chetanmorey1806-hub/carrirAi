@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+server/uploads/*
+!server/uploads/.gitkeep
+.vscode/
+.DS_Store
+# Android
+client/android/.gradle/
+client/android/build/
+client/android/app/build/
+client/android/local.properties
+client/android/app/src/main/assets/public/
+*.jks
+*.keystore
+*.apk
+*.aab

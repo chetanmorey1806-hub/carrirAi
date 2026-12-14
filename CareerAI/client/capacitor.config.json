@@ -1,0 +1,11 @@
+{
+  "appId": "com.careerai.app",
+  "appName": "CareerAI",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 3000, "backgroundColor": "#6d4aff", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": false }
+  }
+}

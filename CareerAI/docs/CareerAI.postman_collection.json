@@ -1,0 +1,1667 @@
+{
+ "info": {
+  "name": "CareerAI API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "assessmentId",
+   "value": "1"
+  },
+  {
+   "key": "careerId",
+   "value": "1"
+  },
+  {
+   "key": "entryId",
+   "value": "1"
+  },
+  {
+   "key": "interviewId",
+   "value": "1"
+  },
+  {
+   "key": "jobId",
+   "value": "1"
+  },
+  {
+   "key": "notificationId",
+   "value": "1"
+  },
+  {
+   "key": "projectId",
+   "value": "1"
+  },
+  {
+   "key": "resultId",
+   "value": "1"
+  },
+  {
+   "key": "resumeId",
+   "value": "1"
+  },
+  {
+   "key": "roadmapId",
+   "value": "1"
+  },
+  {
+   "key": "sessionId",
+   "value": "1"
+  },
+  {
+   "key": "userId",
+   "value": "1"
+  }
+ ],
+ "item": [
+  {
+   "name": "Auth",
+   "item": [
+    {
+     "name": "POST /auth/register",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/register",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Asha Patil\",\n  \"email\": \"asha@example.com\",\n  \"password\": \"Passw0rd1\",\n  \"role\": \"student\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/login",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"asha@example.com\",\n  \"password\": \"Passw0rd1\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/admin/login",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/admin/login",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your_password\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /auth/me",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/me"
+     }
+    },
+    {
+     "name": "PUT /auth/password",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/password",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"current_password\": \"Passw0rd1\",\n  \"password\": \"NewPassw0rd1\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/forgot-password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/forgot-password",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"asha@example.com\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/reset-password",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/reset-password",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"64-character token\",\n  \"password\": \"NewPassw0rd1\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/verify-email",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/verify-email",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"token\": \"64-character token\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/resend-verification",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/resend-verification",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"asha@example.com\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /auth/logout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/auth/logout",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Profile",
+   "item": [
+    {
+     "name": "GET /profile",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile"
+     }
+    },
+    {
+     "name": "PUT /profile",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"country\": \"India\",\n  \"city\": \"Pune\",\n  \"education_level\": \"bachelors\",\n  \"qualification\": \"BCA\",\n  \"interests\": [\n    \"Technology\"\n  ],\n  \"career_goals\": \"Become a frontend developer\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /profile/skills",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/skills",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"skills\": [\n    {\n      \"skill_id\": 1,\n      \"level\": 2\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /profile/education",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/education",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"institution\": \"Example College\",\n  \"degree\": \"BCA\",\n  \"start_year\": 2022,\n  \"end_year\": 2025\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT /profile/education/{{entryId}}",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/education/{{entryId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"institution\": \"Example College\",\n  \"degree\": \"BCA\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /profile/education/{{entryId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/education/{{entryId}}"
+     }
+    },
+    {
+     "name": "POST /profile/experience",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/experience",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"company\": \"Example Ltd\",\n  \"job_title\": \"Intern\",\n  \"start_date\": \"2025-01-01\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT /profile/experience/{{entryId}}",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/experience/{{entryId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"company\": \"Example Ltd\",\n  \"job_title\": \"Intern\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /profile/experience/{{entryId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/experience/{{entryId}}"
+     }
+    },
+    {
+     "name": "GET /profile/photo",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/photo"
+     }
+    },
+    {
+     "name": "POST /profile/photo",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile/photo",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "photo",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE /profile",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/profile",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"password\": \"Passw0rd1\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Dashboard and notifications",
+   "item": [
+    {
+     "name": "GET /dashboard",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/dashboard"
+     }
+    },
+    {
+     "name": "GET /notifications",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/notifications?page=1"
+     }
+    },
+    {
+     "name": "PUT /notifications/read-all",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/notifications/read-all",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT /notifications/{{notificationId}}/read",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/notifications/{{notificationId}}/read",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /notifications/{{notificationId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/notifications/{{notificationId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Assessments",
+   "item": [
+    {
+     "name": "GET /assessments",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments"
+     }
+    },
+    {
+     "name": "GET /assessments/{{assessmentId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments/{{assessmentId}}"
+     }
+    },
+    {
+     "name": "POST /assessments/{{assessmentId}}/start",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments/{{assessmentId}}/start",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /assessments/{{assessmentId}}/submit",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments/{{assessmentId}}/submit",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"attempt_id\": 1,\n  \"answers\": [\n    {\n      \"question_id\": 1,\n      \"selected_option\": 2\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /assessments/results",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments/results"
+     }
+    },
+    {
+     "name": "GET /assessments/results/{{resultId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/assessments/results/{{resultId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Careers and skills",
+   "item": [
+    {
+     "name": "GET /career/categories",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/categories"
+     }
+    },
+    {
+     "name": "GET /career/categories/{{careerId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/categories/{{careerId}}"
+     }
+    },
+    {
+     "name": "POST /career/categories/{{careerId}}/save",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/categories/{{careerId}}/save",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /career/categories/{{careerId}}/save",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/categories/{{careerId}}/save"
+     }
+    },
+    {
+     "name": "POST /career/recommend",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/recommend",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /career/recommendations",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/career/recommendations"
+     }
+    },
+    {
+     "name": "GET /skills",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/skills"
+     }
+    },
+    {
+     "name": "POST /skills/analyze",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/skills/analyze",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"career_id\": 3\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /skills/analyses",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/skills/analyses"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Roadmaps",
+   "item": [
+    {
+     "name": "POST /roadmaps/generate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps/generate",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"target_role\": \"React Developer\",\n  \"level\": \"beginner\",\n  \"hours_per_week\": 10\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /roadmaps",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps"
+     }
+    },
+    {
+     "name": "GET /roadmaps/{{roadmapId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps/{{roadmapId}}"
+     }
+    },
+    {
+     "name": "PUT /roadmaps/{{roadmapId}}/progress",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps/{{roadmapId}}/progress",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"module_id\": 1,\n  \"completed\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /roadmaps/{{roadmapId}}/pdf",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps/{{roadmapId}}/pdf"
+     }
+    },
+    {
+     "name": "DELETE /roadmaps/{{roadmapId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/roadmaps/{{roadmapId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Resumes",
+   "item": [
+    {
+     "name": "POST /resumes/upload",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes/upload",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "resume",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST /resumes/analyze",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes/analyze",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"resume_id\": 1,\n  \"target_career_id\": 3\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /resumes",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes"
+     }
+    },
+    {
+     "name": "GET /resumes/template",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes/template"
+     }
+    },
+    {
+     "name": "GET /resumes/{{resumeId}}/file",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes/{{resumeId}}/file"
+     }
+    },
+    {
+     "name": "DELETE /resumes/{{resumeId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/resumes/{{resumeId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Interviews",
+   "item": [
+    {
+     "name": "POST /interviews/start",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/interviews/start",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"career_role\": \"Frontend Developer\",\n  \"experience_level\": \"fresher\",\n  \"interview_type\": \"technical\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST /interviews/answer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/interviews/answer",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"question_id\": 1,\n  \"answer\": \"My answer\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /interviews/history",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/interviews/history"
+     }
+    },
+    {
+     "name": "GET /interviews/{{interviewId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/interviews/{{interviewId}}"
+     }
+    },
+    {
+     "name": "DELETE /interviews/{{interviewId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/interviews/{{interviewId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Chat",
+   "item": [
+    {
+     "name": "POST /chat",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/chat",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"message\": \"What should I learn after JavaScript?\",\n  \"session_id\": null\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /chat/sessions",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/chat/sessions"
+     }
+    },
+    {
+     "name": "GET /chat/{{sessionId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/chat/{{sessionId}}"
+     }
+    },
+    {
+     "name": "DELETE /chat/{{sessionId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/chat/{{sessionId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Projects",
+   "item": [
+    {
+     "name": "POST /projects/generate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/projects/generate",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"goal\": \"Frontend Developer\",\n  \"difficulty\": \"beginner\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /projects",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/projects"
+     }
+    },
+    {
+     "name": "PUT /projects/{{projectId}}",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/projects/{{projectId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"in_progress\",\n  \"progress\": 40\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /projects/{{projectId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/projects/{{projectId}}"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Jobs",
+   "item": [
+    {
+     "name": "GET /jobs",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs?search=developer&skills=react&page=1"
+     }
+    },
+    {
+     "name": "GET /jobs/{{jobId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs/{{jobId}}"
+     }
+    },
+    {
+     "name": "POST /jobs/save",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs/save",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"job_id\": 1,\n  \"saved\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /jobs/saved",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs/saved"
+     }
+    },
+    {
+     "name": "PUT /jobs/{{jobId}}/application",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs/{{jobId}}/application",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"applied\",\n  \"notes\": \"Applied on company site\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /jobs/applications",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/jobs/applications"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Admin",
+   "item": [
+    {
+     "name": "GET /admin/dashboard",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/dashboard"
+     }
+    },
+    {
+     "name": "GET /admin/users",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/users?search=&role=student&page=1"
+     }
+    },
+    {
+     "name": "GET /admin/users/{{userId}}",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/users/{{userId}}"
+     }
+    },
+    {
+     "name": "PUT /admin/users/{{userId}}",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/users/{{userId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"full_name\": \"Asha Patil\",\n  \"role\": \"student\",\n  \"is_active\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /admin/users/{{userId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/users/{{userId}}"
+     }
+    },
+    {
+     "name": "GET /admin/careers",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/careers"
+     }
+    },
+    {
+     "name": "GET /admin/careers/export",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/careers/export"
+     }
+    },
+    {
+     "name": "POST /admin/careers",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/careers",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"Game Designer\",\n  \"description\": \"Designs games\",\n  \"industry\": \"Games\",\n  \"interest_area\": \"Design\",\n  \"skills\": [\n    {\n      \"skill_id\": 1,\n      \"required_level\": 2,\n      \"importance\": 3\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT /admin/careers/{{careerId}}",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/careers/{{careerId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"Game Designer\",\n  \"description\": \"Designs games\",\n  \"industry\": \"Games\",\n  \"interest_area\": \"Design\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "DELETE /admin/careers/{{careerId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/careers/{{careerId}}"
+     }
+    },
+    {
+     "name": "GET /admin/roadmaps",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/roadmaps"
+     }
+    },
+    {
+     "name": "DELETE /admin/roadmaps/{{roadmapId}}",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/roadmaps/{{roadmapId}}"
+     }
+    },
+    {
+     "name": "GET /admin/ai-usage",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/ai-usage"
+     }
+    },
+    {
+     "name": "GET /admin/notifications",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/notifications"
+     }
+    },
+    {
+     "name": "POST /admin/notifications",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/notifications",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"New feature\",\n  \"message\": \"Try interview practice\",\n  \"link\": \"/app/interviews\",\n  \"role\": \"student\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET /admin/reports/users",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/reports/users?format=csv"
+     }
+    },
+    {
+     "name": "GET /admin/settings",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/settings"
+     }
+    },
+    {
+     "name": "PUT /admin/settings",
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "X-Requested-With",
+        "value": "CareerAI"
+       }
+      ],
+      "url": "{{baseUrl}}/admin/settings",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ai_daily_limit\": 40,\n  \"ai_enabled\": true,\n  \"registration_enabled\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
